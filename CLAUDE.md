@@ -22,13 +22,21 @@ this repository.
   relaxed this on Nov 11, 2026: the suspension came from many agents at once,
   not from re-runs). Re-run a flaky job at most once; if it fails again, stop
   and tell Michael.
-- Only push to main, deploy or publish when Michael says the update is ready.
 - Never loop GitHub's API (bulk issues, comments, labels or branches).
 - If GitHub returns any rate-limit error, stop all GitHub activity and tell
   Michael.
 - If the account is ever suspended again: don't commit, push or open PRs until
   Michael says GitHub is restored and gives the go-ahead. Work can be planned
   and built on a local copy, but nothing goes to GitHub.
+
+## Publishing
+
+Michael's rule (Nov 14, 2026): when a build is finished and its checks pass,
+merge it and let it publish without waiting for him, then tell him it is live.
+Merging to main is what publishes: `android.yml` makes the APK the phone
+downloads, and `windows.yml` (only when `windows/` changes) replaces the
+Windows installer. Check that the run for the merge is green before saying it
+is live. Server changes go out from the inkwell repository instead.
 
 ## Copies of the code away from GitHub
 
