@@ -3,9 +3,9 @@ name: Build the phone app
 on:
   push:
     branches: [main]
-    paths-ignore: ["windows/**", ".github/workflows/windows.yml"]
+    paths-ignore: ["windows/**", ".github/workflows/windows.yml", "CLAUDE.md", ".claude/**"]
   pull_request:
-    paths-ignore: ["windows/**", ".github/workflows/windows.yml"]
+    paths-ignore: ["windows/**", ".github/workflows/windows.yml", "CLAUDE.md", ".claude/**"]
   workflow_dispatch:
 
 permissions:
